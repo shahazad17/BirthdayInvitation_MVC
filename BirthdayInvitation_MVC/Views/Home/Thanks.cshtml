@@ -1,0 +1,15 @@
+﻿@model BirthdayInvitation_MVC.Models.GuestResponse
+@{
+    Layout = null;
+    ViewBag.Title = "Thanks";
+}
+<h2>Thank you, @Model.Name!</h2>
+@if (Model.WillAttend)
+{
+    <p>We’re excited to see you at the party!</p>
+}
+else
+{
+    <p>We’ll miss you, but thanks for letting us know.</p>
+}
+<p>Food preference: @(Model.Veg ? "Veg" : "Non‑Veg")</p>

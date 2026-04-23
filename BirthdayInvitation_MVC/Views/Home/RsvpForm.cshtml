@@ -1,0 +1,29 @@
+﻿@model BirthdayInvitation_MVC.Models.GuestResponse
+@{
+    Layout = null;
+    ViewBag.Title = "RsvpForm";
+}
+<h2>RSVP Form</h2>
+@using (Html.BeginForm())
+{
+    <p>Your Name: @Html.TextBoxFor(x => x.Name)</p>
+    <p>Your Email: @Html.TextBoxFor(x => x.Email)</p>
+    <p>Your Contact No: @Html.TextBoxFor(x => x.ContactNo)</p>
+    <p>
+        Will you attend?:
+        @Html.DropDownListFor(x => x.WillAttend, new[]
+        {
+            new SelectListItem(){Text="Yes, I will be there",Value=bool.TrueString},
+            new SelectListItem(){Text="No, sorry",Value=bool.FalseString}
+        }, "Choose an option")
+    </p>
+    <p>
+        Food preferences?:
+        @Html.DropDownListFor(x => x.Veg, new[]
+        {
+            new SelectListItem(){Text="Veg",Value=bool.TrueString},
+            new SelectListItem(){Text="Non‑Veg",Value=bool.FalseString}
+        }, "Choose an option")
+    </p>
+    <input type="submit" value="Submit Form" />
+}
